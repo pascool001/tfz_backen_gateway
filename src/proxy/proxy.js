@@ -3,6 +3,7 @@ const config = require('../config.js');
 
 async function proxyRequest(req, res, target) {
     //   const { method, url, headers } = req;
+    // console.log('req.user : ', req.user)
     const { method, url, } = req;
     const body = await req.buffer();
 
@@ -14,11 +15,10 @@ async function proxyRequest(req, res, target) {
         "x-user-id": String(req.user?.userId ?? ""),
         "x-user-email": String(req.user?.email ?? ""),
     };
-    // console.log('internalHeaders', internalHeaders);
+    console.log("internalHeaders :  ", internalHeaders)
     // 3. Forward to microservice
     let upstream;
     try {
-        console.log('target + url : ', target + url);
         upstream = await request(target + url, {
             method,
             headers: internalHeaders,
